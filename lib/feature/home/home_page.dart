@@ -4,11 +4,11 @@ import 'package:moneymanager/domain/transaction_type.dart';
 import 'package:moneymanager/feature/categories/categories_page.dart';
 import 'package:moneymanager/feature/home/controller/home_controller.dart';
 import 'package:moneymanager/feature/home/domain/home_state.dart';
-import 'package:moneymanager/feature/home/ui/glass_navigation_bar.dart';
 import 'package:moneymanager/feature/statistics/statistics_page.dart';
 import 'package:moneymanager/navigation/routes.dart';
 import 'package:moneymanager/theme/assets.dart';
 import 'package:moneymanager/ui/extensions.dart';
+import 'package:moneymanager/ui/widget/glass_navigation_bar.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../navigation/transaction_page_args.dart';

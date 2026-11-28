@@ -2,10 +2,10 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../../../theme/radius.dart';
-import '../../../theme/spacings.dart';
-import '../../../ui/widget/SvgIcon.dart';
-import '../../../ui/widget/bouncing.dart';
+import '../../theme/radius.dart';
+import '../../theme/spacings.dart';
+import 'SvgIcon.dart';
+import 'bouncing.dart';
 
 const double _barHeight = 64;
 
