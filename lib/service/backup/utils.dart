@@ -23,7 +23,7 @@ Future<File> createJsonBackupFile(RootIsolateToken rootIsolateToken) async {
   final isar = await providerContainer.read(isarProvider);
 
   final dir = await getTemporaryDirectory();
-  final path = '${dir.path}/MoneyManager-${DateTime.now().toString()}.json';
+  final path = '${dir.path}/MoneyTrack-${DateTime.now().toString()}.json';
   final File file = File(path);
 
   final backupJson = await _createJsonBackupString(isar);
