@@ -34,7 +34,7 @@ class HeaderController extends AsyncNotifier<HeaderState> {
       fromTimestamp: fromTimestamp,
     ).first;
 
-    double amount = calculateAmount(transactions);
+    double amount = calculateAmount(transactions, filterService.getType());
 
     String formattedAmount = currencyFormatter.format(
         amount,

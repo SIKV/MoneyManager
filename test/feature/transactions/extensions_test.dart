@@ -1,5 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moneymanager/common/date_time_utils.dart';
+import 'package:moneymanager/domain/currency.dart';
+import 'package:moneymanager/domain/transaction.dart';
+import 'package:moneymanager/domain/transaction_category.dart';
+import 'package:moneymanager/domain/transaction_type.dart';
+import 'package:moneymanager/domain/transaction_type_filter.dart';
 import 'package:moneymanager/feature/transactions/domain/transaction_range_filter.dart';
 import 'package:moneymanager/feature/transactions/extensions.dart';
 
@@ -30,4 +35,41 @@ void main() {
       expect(TransactionRangeFilter.year.getFormattedDates(now), 'Jan 1 - Oct 5');
     });
   });
+
+  group('calculateAmount()', () {
+    final income = _createTransaction(TransactionType.income, 10000);
+    final expense = _createTransaction(TransactionType.expense, 5000);
+
+    test('Should subtract expenses from income when showing all', () {
+      expect(calculateAmount([income, expense], TransactionTypeFilter.all), 5000);
+      expect(calculateAmount([expense], TransactionTypeFilter.all), -5000);
+    });
+
+    test('Should be positive when showing only expenses', () {
+      expect(calculateAmount([expense, expense], TransactionTypeFilter.expenses), 10000);
+    });
+
+    test('Should be positive when showing only income', () {
+      expect(calculateAmount([income, income], TransactionTypeFilter.income), 20000);
+    });
+  });
+}
+
+Transaction _createTransaction(TransactionType type, double amount) {
+  return Transaction(
+    id: 0,
+    createTimestamp: 0,
+    type: type,
+    category: TransactionCategory(
+      id: 0,
+      createTimestamp: 0,
+      type: type,
+      title: '',
+      emoji: '',
+      archived: false,
+    ),
+    currency: const Currency(code: '', name: '', symbol: '', emoji: ''),
+    amount: amount,
+    note: null,
+  );
 }

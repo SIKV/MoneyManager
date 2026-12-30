@@ -8,9 +8,14 @@ import '../../domain/transaction.dart';
 import '../../l10n/app_localizations.dart';
 import 'domain/transaction_range_filter.dart';
 
-double calculateAmount(List<Transaction> transactions) {
+/// Expenses are subtracted only when they are shown together with income.
+/// On their own they add up to a positive amount.
+double calculateAmount(List<Transaction> transactions, TransactionTypeFilter typeFilter) {
   return transactions.fold(0.0, (previousValue, element) {
     double amount = element.amount;
+    if (typeFilter == TransactionTypeFilter.all && element.type == TransactionType.expense) {
+      amount = -amount;
+    }
     return previousValue + amount;
   });
 }
