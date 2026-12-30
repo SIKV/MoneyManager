@@ -163,15 +163,7 @@ class _HeaderDelegate extends SliverPersistentHeaderDelegate {
               left: 0,
               right: 0,
               bottom: 1,
-              child: Container(color: Theme.of(context).primaryColor),
-            ),
-            // This is needed to remove a horizontal line between CollapsingHeaderContent and its content.
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 1,
-              child: buildGradient(context),
+              child: Container(color: Theme.of(context).colorScheme.surface),
             ),
             Positioned(
               top: stretch,
@@ -207,29 +199,6 @@ class _HeaderDelegate extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {
     return true;
-  }
-
-  Widget buildGradient(BuildContext context) {
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 150),
-      opacity: 1 - scrollProgress,
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const [
-              0.1,
-              1.0,
-            ],
-            colors: [
-              Theme.of(context).colorScheme.surface,
-              Theme.of(context).colorScheme.surface,
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   Widget buildHeader(BuildContext context) {

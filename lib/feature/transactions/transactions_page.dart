@@ -12,7 +12,6 @@ import 'package:moneymanager/ui/widget/collapsing_header_page.dart';
 import 'package:moneymanager/ui/widget/pull_to_activate.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../theme/colors.dart';
 import '../../theme/spacings.dart';
 import '../../theme/theme.dart';
 import '../../theme/theme_manager.dart';
@@ -25,6 +24,7 @@ class TransactionsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppTheme appTheme = ref.watch(appThemeManagerProvider);
+    final colorScheme = Theme.of(context).colorScheme;
     final headerState = ref.watch(headerControllerProvider).value;
     final bool anonymousMode = ref.watch(anonymousModeControllerProvider);
 
@@ -54,7 +54,7 @@ class TransactionsPage extends ConsumerWidget {
         ref.read(anonymousModeControllerProvider.notifier).toggle();
       },
       indicatorBuilder: (context, progress, armed) {
-        return _buildPullIndicator(appTheme.colors, progress, armed,
+        return _buildPullIndicator(colorScheme, progress, armed,
           enabled: anonymousMode,
         );
       },
@@ -80,14 +80,14 @@ class TransactionsPage extends ConsumerWidget {
           IconButton(
             icon: SvgIcon(Assets.search,
               size: 24,
-              color: appTheme.colors.alwaysWhite,
+              color: colorScheme.onSurface,
             ),
-            onPressed: () => _showMenu(context),
+            onPressed: () => _openSearch(context),
           ),
           IconButton(
             icon: SvgIcon(Assets.filters,
               size: 24,
-              color: appTheme.colors.alwaysWhite,
+              color: colorScheme.onSurface,
             ),
             onPressed: () => _showMenu(context),
           )
@@ -103,7 +103,7 @@ class TransactionsPage extends ConsumerWidget {
 
   /// Fades in at the top center as the user pulls the page down, and flips to
   /// a solid circle once releasing would toggle the anonymous mode.
-  Widget _buildPullIndicator(AppColors colors, double progress, bool armed, {
+  Widget _buildPullIndicator(ColorScheme colorScheme, double progress, bool armed, {
     required bool enabled,
   }) {
     final value = Curves.easeOut.transform(progress);
@@ -121,13 +121,13 @@ class TransactionsPage extends ConsumerWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: armed
-                    ? colors.alwaysWhite
-                    : colors.alwaysWhite.withOpacity(0.24),
+                    ? colorScheme.onSurface
+                    : colorScheme.onSurface.withOpacity(0.24),
               ),
               // Shows what releasing does, not the current state.
               child: Icon(enabled ? Icons.visibility : Icons.visibility_off,
                 size: 22,
-                color: armed ? colors.alwaysBlack : colors.alwaysWhite,
+                color: armed ? colorScheme.surface : colorScheme.onSurface,
               ),
             ),
           ),
@@ -138,6 +138,10 @@ class TransactionsPage extends ConsumerWidget {
 
   void _showChangeWallet(BuildContext context) {
     Navigator.pushNamed(context, AppRoutes.changeWalletModal);
+  }
+
+  void _openSearch(BuildContext context) {
+    Navigator.pushNamed(context, AppRoutes.search);
   }
 
   void _showMenu(BuildContext context) {
