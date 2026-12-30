@@ -23,6 +23,20 @@ String formatDateTime(DateTime dateTime) {
   return '${formatDate(dateTime)} ${timeFormat.format(dateTime)}';
 }
 
+/// Ex: 'Nov 24', 'Nov 1-24', 'Oct 27 - Nov 2'.
+String formatDateRange(DateTime from, DateTime to) {
+  final DateFormat formatter = DateFormat('MMM d');
+  final formattedFrom = formatter.format(from);
+
+  if (from.year != to.year || from.month != to.month) {
+    return '$formattedFrom - ${formatter.format(to)}';
+  } else if (from.day != to.day) {
+    return '$formattedFrom-${to.day}';
+  } else {
+    return formattedFrom;
+  }
+}
+
 DateTime subtractDay(DateTime dateTime) {
   return Jiffy.parseFromDateTime(dateTime)
       .subtract(days: 1)

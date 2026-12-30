@@ -3,6 +3,24 @@ import 'package:moneymanager/common/date_time_utils.dart';
 
 // Unit tests here were partially or fully written by ChatGPT-3.5.
 void main() {
+  group('formatDateRange', () {
+    test('Should show a single date when the range is one day', () {
+      expect(formatDateRange(DateTime(2023, 11, 24), DateTime(2023, 11, 24, 12, 30)), 'Nov 24');
+    });
+
+    test('Should show the month once when the range is within a month', () {
+      expect(formatDateRange(DateTime(2023, 11, 1), DateTime(2023, 11, 24)), 'Nov 1-24');
+    });
+
+    test('Should show both months when the range spans months', () {
+      expect(formatDateRange(DateTime(2023, 10, 29), DateTime(2023, 11, 2)), 'Oct 29 - Nov 2');
+    });
+
+    test('Should show both months when the range spans years', () {
+      expect(formatDateRange(DateTime(2023, 12, 31), DateTime(2024, 1, 2)), 'Dec 31 - Jan 2');
+    });
+  });
+
   group('subtractDay', () {
     test('Should subtract one day from a given DateTime', () {
       // Arrange

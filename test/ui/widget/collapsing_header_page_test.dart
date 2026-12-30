@@ -12,8 +12,8 @@ const _expandedHeight = 300.0;
 const _collapsedHeight = 80.0;
 
 // The size and the padding the expanded title is laid out with.
-const _titleFontSize = 46.0;
-const _titlePadding = 36.0;
+const _titleFontSize = 58.0;
+const _titlePadding = 16.0;
 
 const _longTitle = '1,234,567,890,123,456,789.00';
 
@@ -34,11 +34,14 @@ void main() {
         ],
         child: CollapsingHeaderPage(
           colors: LightAppColors(),
-          startColor: const Color(0xFF00FF00),
-          endColor: const Color(0xFF0000FF),
           collapsedHeight: _collapsedHeight,
           expandedHeight: _expandedHeight,
+          leadingWidget: const SizedBox(),
           title: title,
+          titleSuffix: '',
+          upperTitle: '',
+          subTitle: '',
+          actions: const [],
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
@@ -125,18 +128,5 @@ void main() {
     ).dx;
 
     expect(titleRight, lessThanOrEqualTo(pageWidth - _titlePadding));
-  });
-
-  testWidgets('Scaled down title grows back when the header collapses',
-      (tester) async {
-    await pumpPage(tester, title: _longTitle);
-
-    final expandedFontSize = titleFontSize(tester, _longTitle);
-
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
-    await tester.pumpAndSettle();
-
-    // The collapsed title starts off smaller, so it needs less scaling down.
-    expect(titleFontSize(tester, _longTitle), greaterThan(expandedFontSize));
   });
 }

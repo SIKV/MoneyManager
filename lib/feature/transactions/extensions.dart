@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:moneymanager/common/date_time_utils.dart';
 import 'package:moneymanager/domain/transaction_type.dart';
 import 'package:moneymanager/domain/transaction_type_filter.dart';
 
@@ -7,10 +8,12 @@ import '../../domain/transaction.dart';
 import '../../l10n/app_localizations.dart';
 import 'domain/transaction_range_filter.dart';
 
-double calculateAmount(List<Transaction> transactions) {
+/// Expenses are subtracted only when they are shown together with income.
+/// On their own they add up to a positive amount.
+double calculateAmount(List<Transaction> transactions, TransactionTypeFilter typeFilter) {
   return transactions.fold(0.0, (previousValue, element) {
     double amount = element.amount;
-    if (element.type == TransactionType.expense) {
+    if (typeFilter == TransactionTypeFilter.all && element.type == TransactionType.expense) {
       amount = -amount;
     }
     return previousValue + amount;
@@ -41,6 +44,19 @@ extension TransactionRangeFilterExtensions on TransactionRangeFilter {
       case TransactionRangeFilter.year:
         return AppLocalizations.of(context)!.thisYear;
     }
+  }
+
+  /// The first and the last date of the range that [now] is in.
+  String getFormattedDates(DateTime now) {
+    final unit = switch (this) {
+      TransactionRangeFilter.day => Unit.day,
+      TransactionRangeFilter.week => Unit.week,
+      TransactionRangeFilter.month => Unit.month,
+      TransactionRangeFilter.year => Unit.year,
+    };
+    final from = DateTime.fromMillisecondsSinceEpoch(getFromTimestamp(now));
+    final to = Jiffy.parseFromDateTime(now).endOf(unit).dateTime;
+    return formatDateRange(from, to);
   }
 
   int getFromTimestamp(DateTime now) {

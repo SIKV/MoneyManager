@@ -43,7 +43,7 @@ void main() {
       fromTimestamp: any(named: 'fromTimestamp'),
     )).thenAnswer((_) => transactionsStreamController.stream);
 
-    when(() => currencyFormatter.format(any()))
+    when(() => currencyFormatter.format(any(), symbol: any(named: 'symbol')))
         .thenReturn('formatted_amount');
   });
 
