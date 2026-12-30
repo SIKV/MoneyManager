@@ -46,10 +46,17 @@ extension TransactionRangeFilterExtensions on TransactionRangeFilter {
     }
   }
 
-  /// The dates from the start of the range to [now].
+  /// The first and the last date of the range that [now] is in.
   String getFormattedDates(DateTime now) {
+    final unit = switch (this) {
+      TransactionRangeFilter.day => Unit.day,
+      TransactionRangeFilter.week => Unit.week,
+      TransactionRangeFilter.month => Unit.month,
+      TransactionRangeFilter.year => Unit.year,
+    };
     final from = DateTime.fromMillisecondsSinceEpoch(getFromTimestamp(now));
-    return formatDateRange(from, now);
+    final to = Jiffy.parseFromDateTime(now).endOf(unit).dateTime;
+    return formatDateRange(from, to);
   }
 
   int getFromTimestamp(DateTime now) {

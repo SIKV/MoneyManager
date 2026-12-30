@@ -26,13 +26,20 @@ void main() {
   });
 
   group('getFormattedDates()', () {
-    test('Should return the dates from the start of the range to now', () {
-      final now = DateTime(2024, 10, 5, 3, 50);
+    test('Should return the first and the last date of the range', () {
+      final now = DateTime(2026, 12, 31, 3, 50);
 
-      expect(TransactionRangeFilter.day.getFormattedDates(now), 'Oct 5');
-      expect(TransactionRangeFilter.week.getFormattedDates(now), 'Sep 29 - Oct 5');
-      expect(TransactionRangeFilter.month.getFormattedDates(now), 'Oct 1-5');
-      expect(TransactionRangeFilter.year.getFormattedDates(now), 'Jan 1 - Oct 5');
+      expect(TransactionRangeFilter.day.getFormattedDates(now), 'Dec 31');
+      expect(TransactionRangeFilter.week.getFormattedDates(now), 'Dec 27 - Jan 2');
+      expect(TransactionRangeFilter.month.getFormattedDates(now), 'Dec 1-31');
+      expect(TransactionRangeFilter.year.getFormattedDates(now), 'Jan 1 - Dec 31');
+    });
+
+    test('Should not stop at now', () {
+      final now = DateTime(2024, 2, 10);
+
+      expect(TransactionRangeFilter.month.getFormattedDates(now), 'Feb 1-29');
+      expect(TransactionRangeFilter.year.getFormattedDates(now), 'Jan 1 - Dec 31');
     });
   });
 
