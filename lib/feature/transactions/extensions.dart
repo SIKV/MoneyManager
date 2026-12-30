@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:moneymanager/common/date_time_utils.dart';
 import 'package:moneymanager/domain/transaction_type.dart';
 import 'package:moneymanager/domain/transaction_type_filter.dart';
 
@@ -38,6 +39,12 @@ extension TransactionRangeFilterExtensions on TransactionRangeFilter {
       case TransactionRangeFilter.year:
         return AppLocalizations.of(context)!.thisYear;
     }
+  }
+
+  /// The dates from the start of the range to [now].
+  String getFormattedDates(DateTime now) {
+    final from = DateTime.fromMillisecondsSinceEpoch(getFromTimestamp(now));
+    return formatDateRange(from, now);
   }
 
   int getFromTimestamp(DateTime now) {

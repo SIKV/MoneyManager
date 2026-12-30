@@ -19,4 +19,15 @@ void main() {
       expect(TransactionRangeFilter.year.getFromTimestamp(date), equals(fromYear.millisecondsSinceEpoch));
     });
   });
+
+  group('getFormattedDates()', () {
+    test('Should return the dates from the start of the range to now', () {
+      final now = DateTime(2024, 10, 5, 3, 50);
+
+      expect(TransactionRangeFilter.day.getFormattedDates(now), 'Oct 5');
+      expect(TransactionRangeFilter.week.getFormattedDates(now), 'Sep 29 - Oct 5');
+      expect(TransactionRangeFilter.month.getFormattedDates(now), 'Oct 1-5');
+      expect(TransactionRangeFilter.year.getFormattedDates(now), 'Jan 1 - Oct 5');
+    });
+  });
 }

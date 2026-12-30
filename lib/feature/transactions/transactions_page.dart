@@ -49,6 +49,10 @@ class TransactionsPage extends ConsumerWidget {
         )
         : '';
 
+    final String subTitle = headerState != null
+        ? '${headerState.rangeFilter.getFormattedDates(DateTime.now())} • $transactionsCount'
+        : '';
+
     return PullToActivate(
       onActivate: () {
         ref.read(anonymousModeControllerProvider.notifier).toggle();
@@ -75,7 +79,7 @@ class TransactionsPage extends ConsumerWidget {
         rawTitle: anonymousMode ? null : amount,
         titleSuffix: coins,
         upperTitle: filterTitle,
-        subTitle: "Nov 1-24 • $transactionsCount", // TODO: Provide real data.
+        subTitle: subTitle,
         actions: [
           IconButton(
             icon: SvgIcon(Assets.search,
