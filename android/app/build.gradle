@@ -67,7 +67,7 @@ android {
     productFlavors {
         prod {
             dimension 'default'
-            resValue 'string', 'app_name', 'Money Manager'
+            resValue 'string', 'app_name', 'MoneyTrack'
             versionCode flutter.versionCode
             versionName flutter.versionName
             if (keystoreFile?.exists()) {
@@ -76,7 +76,7 @@ android {
         }
         dev {
             dimension 'default'
-            resValue 'string', 'app_name', 'Money Manager'
+            resValue 'string', 'app_name', 'MoneyTrack'
             applicationIdSuffix '.dev'
             versionCode flutter.versionCode
             versionName "${flutter.versionName}-dev"

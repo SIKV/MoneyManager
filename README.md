@@ -1,4 +1,4 @@
-# Money Manager
+# MoneyTrack
 
 [![build-android-prod](https://github.com/SIKV/MoneyManager/actions/workflows/build-android-prod.yml/badge.svg)](https://github.com/SIKV/MoneyManager/actions/workflows/build-android-prod.yml)
 [![build-android-dev](https://github.com/SIKV/MoneyManager/actions/workflows/build-android-dev.yml/badge.svg)](https://github.com/SIKV/MoneyManager/actions/workflows/build-android-dev.yml)

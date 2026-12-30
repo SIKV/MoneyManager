@@ -1,8 +1,8 @@
-# Money Manager Privacy Policy
+# MoneyTrack Privacy Policy
 
 Last updated: November 5, 2026
 
-Money Manager ("the app") is an open-source personal finance tracker for iOS and Android. This policy explains what data the app handles and where it goes.
+MoneyTrack ("the app") is an open-source personal finance tracker for iOS and Android. This policy explains what data the app handles and where it goes.
 
 **In short:** your financial data never leaves your device. The app has no account and no server of its own. It does send usage statistics to Google Firebase Analytics and crash reports to Sentry, as described below.
 
@@ -20,7 +20,7 @@ If you unlock the app with Face ID, Touch ID or a fingerprint, your device's ope
 
 ### Backups
 
-When you export a backup, the app creates a JSON file with all your data and opens the system share sheet. You choose where the file goes, for example the Files app, a cloud drive or a message. Once you save or send it, that app or service handles it, not Money Manager. Importing a backup reads a file you pick and doesn't send it anywhere.
+When you export a backup, the app creates a JSON file with all your data and opens the system share sheet. You choose where the file goes, for example the Files app, a cloud drive or a message. Once you save or send it, that app or service handles it, not MoneyTrack. Importing a backup reads a file you pick and doesn't send it anywhere.
 
 ## Data sent to third parties
 
