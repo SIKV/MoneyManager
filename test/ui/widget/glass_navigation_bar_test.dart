@@ -68,4 +68,27 @@ void main() {
     // THEN
     expect(pressed, isTrue);
   });
+
+  testWidgets('Tapping next to the action button circle calls onActionPressed', (tester) async {
+    // GIVEN
+    var pressed = false;
+    await pumpBar(tester, onActionPressed: () => pressed = true);
+
+    // WHEN
+    await tester.tapAt(tester.getCenter(find.byIcon(Icons.add)) + const Offset(24, 24));
+
+    // THEN
+    expect(pressed, isTrue);
+  });
+
+  testWidgets('The action button is in the center of the bar', (tester) async {
+    // GIVEN
+    await pumpBar(tester);
+
+    // THEN
+    expect(
+      tester.getCenter(find.byIcon(Icons.add)).dx,
+      tester.getCenter(find.byType(GlassNavigationBar)).dx,
+    );
+  });
 }
